@@ -198,7 +198,7 @@
   </style>
 
   <!-- Critical Meta Tags -->
-  <meta name="description" content="start='1031' end='1039' for i in seq \$start \$end; do echo \$i mkdir -p \$i cp bubbleinSheets03 \$i done">
+  <meta name="description" content="start=&#x27;1031&#x27; end=&#x27;1039&#x27; for i in seq \$start \$end; do echo \$i mkdir -p \$i cp bubbleinSheets03 \$i done">
   <meta name="author" content="CoMPhy Lab">
   <meta name="robots" content="index, follow">
   <meta name="keywords" content="makedirs">
@@ -332,6 +332,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>window.repoName = "HoleySheet";</script>
@@ -423,11 +424,10 @@
                 </div>
                 
                 <h1 id="makedirs.sh">makeDirs.sh</h1>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><span class="co">#!/bin/bash</span></span>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><span class="co">#!/bin/bash</span></span>
 <span id="cb1-2"></span>
-<span id="cb1-3"><span class="va">start</span><span class="op">=</span><span class="st">&quot;1031&quot;</span></span>
-<span id="cb1-4"><span class="va">end</span><span class="op">=</span><span class="st">&quot;1039&quot;</span></span>
+<span id="cb1-3"><span class="va">start</span><span class="op">=</span><span class="st">"1031"</span></span>
+<span id="cb1-4"><span class="va">end</span><span class="op">=</span><span class="st">"1039"</span></span>
 <span id="cb1-5"></span>
 <span id="cb1-6"><span class="cf">for</span> i <span class="kw">in</span> <span class="kw">`</span><span class="fu">seq</span> <span class="dt">\$</span>start <span class="dt">\$</span>end<span class="kw">`;</span></span>
 <span id="cb1-7"><span class="cf">do</span></span>
@@ -435,6 +435,7 @@
 <span id="cb1-9"><span class="fu">mkdir</span> <span class="at">-p</span> <span class="dt">\$</span>i</span>
 <span id="cb1-10"><span class="fu">cp</span> bubbleinSheets_03 <span class="dt">\$</span>i</span>
 <span id="cb1-11"><span class="cf">done</span></span></code></pre></div></div>
+
             </div>
         </main>
 

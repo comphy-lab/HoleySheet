@@ -332,6 +332,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>window.repoName = "HoleySheet";</script>
@@ -422,8 +423,7 @@
                     </a>
                 </div>
                 
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><span class="co"># To get facets for bubbles in sheets</span></span>
+                <div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><span class="co"># To get facets for bubbles in sheets</span></span>
 <span id="cb1-2"></span>
 <span id="cb1-3"><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-4"><span class="im">import</span> os</span>
@@ -434,27 +434,27 @@
 <span id="cb1-9"><span class="im">from</span> matplotlib.ticker <span class="im">import</span> StrMethodFormatter</span>
 <span id="cb1-10"><span class="im">import</span> sys</span>
 <span id="cb1-11"></span>
-<span id="cb1-12">matplotlib.rcParams[<span class="st">&#39;font.family&#39;</span>] <span class="op">=</span> <span class="st">&#39;serif&#39;</span></span>
-<span id="cb1-13">matplotlib.rcParams[<span class="st">&#39;text.usetex&#39;</span>] <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb1-14"><span class="co"># matplotlib.rcParams[&#39;text.latex.preamble&#39;] = [r&#39;&#39;]</span></span>
+<span id="cb1-12">matplotlib.rcParams[<span class="st">'font.family'</span>] <span class="op">=</span> <span class="st">'serif'</span></span>
+<span id="cb1-13">matplotlib.rcParams[<span class="st">'text.usetex'</span>] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb1-14"><span class="co"># matplotlib.rcParams['text.latex.preamble'] = [r'']</span></span>
 <span id="cb1-15"></span>
 <span id="cb1-16"><span class="kw">def</span> gettingFacets1(filename):</span>
-<span id="cb1-17">    exe <span class="op">=</span> [<span class="st">&quot;./getFacet1&quot;</span>, filename]</span>
+<span id="cb1-17">    exe <span class="op">=</span> [<span class="st">"./getFacet1"</span>, filename]</span>
 <span id="cb1-18">    p <span class="op">=</span> sp.Popen(exe, stdout<span class="op">=</span>sp.PIPE, stderr<span class="op">=</span>sp.PIPE)</span>
 <span id="cb1-19">    stdout, stderr <span class="op">=</span> p.communicate()</span>
-<span id="cb1-20">    temp1 <span class="op">=</span> stderr.decode(<span class="st">&quot;utf-8&quot;</span>)</span>
-<span id="cb1-21">    temp2 <span class="op">=</span> temp1.split(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1-20">    temp1 <span class="op">=</span> stderr.decode(<span class="st">"utf-8"</span>)</span>
+<span id="cb1-21">    temp2 <span class="op">=</span> temp1.split(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
 <span id="cb1-22">    segs <span class="op">=</span> []</span>
 <span id="cb1-23">    skip <span class="op">=</span> <span class="va">False</span></span>
 <span id="cb1-24">    <span class="cf">if</span> (<span class="bu">len</span>(temp2) <span class="op">&gt;</span> <span class="fl">1e2</span>):</span>
 <span id="cb1-25">        <span class="cf">for</span> n1 <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(temp2)):</span>
-<span id="cb1-26">            temp3 <span class="op">=</span> temp2[n1].split(<span class="st">&quot; &quot;</span>)</span>
-<span id="cb1-27">            <span class="cf">if</span> temp3 <span class="op">==</span> [<span class="st">&#39;&#39;</span>]:</span>
+<span id="cb1-26">            temp3 <span class="op">=</span> temp2[n1].split(<span class="st">" "</span>)</span>
+<span id="cb1-27">            <span class="cf">if</span> temp3 <span class="op">==</span> [<span class="st">''</span>]:</span>
 <span id="cb1-28">                skip <span class="op">=</span> <span class="va">False</span></span>
 <span id="cb1-29">                <span class="cf">pass</span></span>
 <span id="cb1-30">            <span class="cf">else</span>:</span>
 <span id="cb1-31">                <span class="cf">if</span> <span class="kw">not</span> skip:</span>
-<span id="cb1-32">                    temp4 <span class="op">=</span> temp2[n1<span class="op">+</span><span class="dv">1</span>].split(<span class="st">&quot; &quot;</span>)</span>
+<span id="cb1-32">                    temp4 <span class="op">=</span> temp2[n1<span class="op">+</span><span class="dv">1</span>].split(<span class="st">" "</span>)</span>
 <span id="cb1-33">                    r1, z1 <span class="op">=</span> np.array([<span class="bu">float</span>(temp3[<span class="dv">1</span>]), <span class="bu">float</span>(temp3[<span class="dv">0</span>])])</span>
 <span id="cb1-34">                    r2, z2 <span class="op">=</span> np.array([<span class="bu">float</span>(temp4[<span class="dv">1</span>]), <span class="bu">float</span>(temp4[<span class="dv">0</span>])])</span>
 <span id="cb1-35">                    <span class="co">##segs.append((r1,z1))</span></span>
@@ -466,22 +466,22 @@
 <span id="cb1-41">    <span class="cf">return</span> segs</span>
 <span id="cb1-42"></span>
 <span id="cb1-43"><span class="kw">def</span> gettingFacets2(filename):</span>
-<span id="cb1-44">    exe <span class="op">=</span> [<span class="st">&quot;./getFacet2&quot;</span>, filename]</span>
+<span id="cb1-44">    exe <span class="op">=</span> [<span class="st">"./getFacet2"</span>, filename]</span>
 <span id="cb1-45">    p <span class="op">=</span> sp.Popen(exe, stdout<span class="op">=</span>sp.PIPE, stderr<span class="op">=</span>sp.PIPE)</span>
 <span id="cb1-46">    stdout, stderr <span class="op">=</span> p.communicate()</span>
-<span id="cb1-47">    temp1 <span class="op">=</span> stderr.decode(<span class="st">&quot;utf-8&quot;</span>)</span>
-<span id="cb1-48">    temp2 <span class="op">=</span> temp1.split(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1-47">    temp1 <span class="op">=</span> stderr.decode(<span class="st">"utf-8"</span>)</span>
+<span id="cb1-48">    temp2 <span class="op">=</span> temp1.split(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
 <span id="cb1-49">    segs <span class="op">=</span> []</span>
 <span id="cb1-50">    skip <span class="op">=</span> <span class="va">False</span></span>
 <span id="cb1-51">    <span class="cf">if</span> (<span class="bu">len</span>(temp2) <span class="op">&gt;</span> <span class="fl">1e2</span>):</span>
 <span id="cb1-52">        <span class="cf">for</span> n1 <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(temp2)):</span>
-<span id="cb1-53">            temp3 <span class="op">=</span> temp2[n1].split(<span class="st">&quot; &quot;</span>)</span>
-<span id="cb1-54">            <span class="cf">if</span> temp3 <span class="op">==</span> [<span class="st">&#39;&#39;</span>]:</span>
+<span id="cb1-53">            temp3 <span class="op">=</span> temp2[n1].split(<span class="st">" "</span>)</span>
+<span id="cb1-54">            <span class="cf">if</span> temp3 <span class="op">==</span> [<span class="st">''</span>]:</span>
 <span id="cb1-55">                skip <span class="op">=</span> <span class="va">False</span></span>
 <span id="cb1-56">                <span class="cf">pass</span></span>
 <span id="cb1-57">            <span class="cf">else</span>:</span>
 <span id="cb1-58">                <span class="cf">if</span> <span class="kw">not</span> skip:</span>
-<span id="cb1-59">                    temp4 <span class="op">=</span> temp2[n1<span class="op">+</span><span class="dv">1</span>].split(<span class="st">&quot; &quot;</span>)</span>
+<span id="cb1-59">                    temp4 <span class="op">=</span> temp2[n1<span class="op">+</span><span class="dv">1</span>].split(<span class="st">" "</span>)</span>
 <span id="cb1-60">                    r1, z1 <span class="op">=</span> np.array([<span class="bu">float</span>(temp3[<span class="dv">1</span>]), <span class="bu">float</span>(temp3[<span class="dv">0</span>])])</span>
 <span id="cb1-61">                    r2, z2 <span class="op">=</span> np.array([<span class="bu">float</span>(temp4[<span class="dv">1</span>]), <span class="bu">float</span>(temp4[<span class="dv">0</span>])])</span>
 <span id="cb1-62">                    <span class="co">##segs.append((r1,z1))</span></span>
@@ -493,17 +493,17 @@
 <span id="cb1-68">    <span class="cf">return</span> segs</span>
 <span id="cb1-69"></span>
 <span id="cb1-70"><span class="kw">def</span> gettingfield(filename, zmin, zmax, rmax, nr, Ohs, Ohp, Oha):</span>
-<span id="cb1-71">    exe <span class="op">=</span> [<span class="st">&quot;./getData&quot;</span>, filename, <span class="bu">str</span>(zmin), <span class="bu">str</span>(<span class="dv">0</span>), <span class="bu">str</span>(zmax), <span class="bu">str</span>(rmax), <span class="bu">str</span>(nr), <span class="bu">str</span>(Ohs), <span class="bu">str</span>(Ohp), <span class="bu">str</span>(Oha)]</span>
+<span id="cb1-71">    exe <span class="op">=</span> [<span class="st">"./getData"</span>, filename, <span class="bu">str</span>(zmin), <span class="bu">str</span>(<span class="dv">0</span>), <span class="bu">str</span>(zmax), <span class="bu">str</span>(rmax), <span class="bu">str</span>(nr), <span class="bu">str</span>(Ohs), <span class="bu">str</span>(Ohp), <span class="bu">str</span>(Oha)]</span>
 <span id="cb1-72">    p <span class="op">=</span> sp.Popen(exe, stdout<span class="op">=</span>sp.PIPE, stderr<span class="op">=</span>sp.PIPE)</span>
 <span id="cb1-73">    stdout, stderr <span class="op">=</span> p.communicate()</span>
-<span id="cb1-74">    temp1 <span class="op">=</span> stderr.decode(<span class="st">&quot;utf-8&quot;</span>)</span>
-<span id="cb1-75">    temp2 <span class="op">=</span> temp1.split(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1-74">    temp1 <span class="op">=</span> stderr.decode(<span class="st">"utf-8"</span>)</span>
+<span id="cb1-75">    temp2 <span class="op">=</span> temp1.split(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
 <span id="cb1-76">    <span class="co"># print(temp2) #debugging</span></span>
 <span id="cb1-77">    Rtemp, Ztemp, D2temp, veltemp, Utemp, Vtemp, taupTemp <span class="op">=</span> [],[],[],[],[],[],[]</span>
 <span id="cb1-78"></span>
 <span id="cb1-79">    <span class="cf">for</span> n1 <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(temp2)):</span>
-<span id="cb1-80">        temp3 <span class="op">=</span> temp2[n1].split(<span class="st">&quot; &quot;</span>)</span>
-<span id="cb1-81">        <span class="cf">if</span> temp3 <span class="op">==</span> [<span class="st">&#39;&#39;</span>]:</span>
+<span id="cb1-80">        temp3 <span class="op">=</span> temp2[n1].split(<span class="st">" "</span>)</span>
+<span id="cb1-81">        <span class="cf">if</span> temp3 <span class="op">==</span> [<span class="st">''</span>]:</span>
 <span id="cb1-82">            <span class="cf">pass</span></span>
 <span id="cb1-83">        <span class="cf">else</span>:</span>
 <span id="cb1-84">            Ztemp.append(<span class="bu">float</span>(temp3[<span class="dv">0</span>]))</span>
@@ -523,8 +523,8 @@
 <span id="cb1-98">    taup <span class="op">=</span> np.asarray(taupTemp)</span>
 <span id="cb1-99">    nz <span class="op">=</span> <span class="bu">int</span>(<span class="bu">len</span>(Z)<span class="op">/</span>nr)</span>
 <span id="cb1-100"></span>
-<span id="cb1-101">    <span class="co"># print(&quot;nr is %d %d&quot; % (nr, len(R))) # debugging</span></span>
-<span id="cb1-102">    <span class="bu">print</span>(<span class="st">&quot;nz is </span><span class="sc">%d</span><span class="st">&quot;</span> <span class="op">%</span> nz)</span>
+<span id="cb1-101">    <span class="co"># print("nr is %d %d" % (nr, len(R))) # debugging</span></span>
+<span id="cb1-102">    <span class="bu">print</span>(<span class="st">"nz is </span><span class="sc">%d</span><span class="st">"</span> <span class="op">%</span> nz)</span>
 <span id="cb1-103"></span>
 <span id="cb1-104">    R.resize((nz, nr))</span>
 <span id="cb1-105">    Z.resize((nz, nr))</span>
@@ -537,12 +537,12 @@
 <span id="cb1-112">    <span class="cf">return</span> R, Z, D2, vel, U, V, taup, nz</span>
 <span id="cb1-113"></span>
 <span id="cb1-114"><span class="kw">def</span> getting_ab(filename):</span>
-<span id="cb1-115">    exe <span class="op">=</span> [<span class="st">&quot;./getab&quot;</span>, filename]</span>
+<span id="cb1-115">    exe <span class="op">=</span> [<span class="st">"./getab"</span>, filename]</span>
 <span id="cb1-116">    p <span class="op">=</span> sp.Popen(exe, stdout<span class="op">=</span>sp.PIPE, stderr<span class="op">=</span>sp.PIPE)</span>
 <span id="cb1-117">    stdout, stderr <span class="op">=</span> p.communicate()</span>
-<span id="cb1-118">    temp1 <span class="op">=</span> stderr.decode(<span class="st">&quot;utf-8&quot;</span>)</span>
-<span id="cb1-119">    temp2 <span class="op">=</span> temp1.split(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">&quot;</span>)</span>
-<span id="cb1-120">    temp3 <span class="op">=</span> temp2[<span class="dv">0</span>].split(<span class="st">&quot; &quot;</span>)</span>
+<span id="cb1-118">    temp1 <span class="op">=</span> stderr.decode(<span class="st">"utf-8"</span>)</span>
+<span id="cb1-119">    temp2 <span class="op">=</span> temp1.split(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb1-120">    temp3 <span class="op">=</span> temp2[<span class="dv">0</span>].split(<span class="st">" "</span>)</span>
 <span id="cb1-121">    <span class="cf">return</span> <span class="bu">float</span>(temp3[<span class="dv">0</span>]), <span class="bu">float</span>(temp3[<span class="dv">1</span>]), <span class="bu">float</span>(temp3[<span class="dv">2</span>]), <span class="bu">float</span>(temp3[<span class="dv">3</span>]), <span class="bu">float</span>(temp3[<span class="dv">4</span>])</span>
 <span id="cb1-122"><span class="co"># ----------------------------------------------------------------------------------------------------------------------</span></span>
 <span id="cb1-123"></span>
@@ -556,26 +556,26 @@
 <span id="cb1-131">rmin, rmax, zmin, zmax <span class="op">=</span> [<span class="op">-</span>Ldomain, Ldomain, <span class="op">-</span>Ldomain<span class="op">/</span><span class="dv">2</span>, Ldomain<span class="op">/</span><span class="dv">2</span>]</span>
 <span id="cb1-132">lw <span class="op">=</span> <span class="dv">2</span></span>
 <span id="cb1-133"></span>
-<span id="cb1-134">folder <span class="op">=</span> <span class="st">&#39;Video&#39;</span>  <span class="co"># output folder</span></span>
+<span id="cb1-134">folder <span class="op">=</span> <span class="st">'Video'</span>  <span class="co"># output folder</span></span>
 <span id="cb1-135"></span>
 <span id="cb1-136"><span class="cf">if</span> <span class="kw">not</span> os.path.isdir(folder):</span>
 <span id="cb1-137">    os.makedirs(folder)</span>
 <span id="cb1-138"></span>
 <span id="cb1-139"><span class="cf">for</span> ti <span class="kw">in</span> <span class="bu">range</span>(nGFS):</span>
 <span id="cb1-140">    t <span class="op">=</span> <span class="fl">0.1</span><span class="op">*</span>ti</span>
-<span id="cb1-141">    place <span class="op">=</span> <span class="st">&quot;intermediate/snapshot-</span><span class="sc">%5.4f</span><span class="st">&quot;</span> <span class="op">%</span> t</span>
-<span id="cb1-142">    name <span class="op">=</span> <span class="st">&quot;</span><span class="sc">%s</span><span class="st">/</span><span class="sc">%8.8d</span><span class="st">.png&quot;</span> <span class="op">%</span>(folder, <span class="bu">int</span>(t<span class="op">*</span><span class="dv">1000</span>))</span>
+<span id="cb1-141">    place <span class="op">=</span> <span class="st">"intermediate/snapshot-</span><span class="sc">%5.4f</span><span class="st">"</span> <span class="op">%</span> t</span>
+<span id="cb1-142">    name <span class="op">=</span> <span class="st">"</span><span class="sc">%s</span><span class="st">/</span><span class="sc">%8.8d</span><span class="st">.png"</span> <span class="op">%</span>(folder, <span class="bu">int</span>(t<span class="op">*</span><span class="dv">1000</span>))</span>
 <span id="cb1-143"></span>
 <span id="cb1-144">    <span class="cf">if</span> <span class="kw">not</span> os.path.exists(place):</span>
-<span id="cb1-145">        <span class="bu">print</span>(<span class="st">&quot;</span><span class="sc">%s</span><span class="st"> File not found!&quot;</span> <span class="op">%</span> place)</span>
+<span id="cb1-145">        <span class="bu">print</span>(<span class="st">"</span><span class="sc">%s</span><span class="st"> File not found!"</span> <span class="op">%</span> place)</span>
 <span id="cb1-146">    <span class="cf">else</span>:</span>
 <span id="cb1-147">        <span class="cf">if</span> os.path.exists(name):</span>
-<span id="cb1-148">            <span class="bu">print</span>(<span class="st">&quot;</span><span class="sc">%s</span><span class="st"> Image present!&quot;</span> <span class="op">%</span> name)</span>
+<span id="cb1-148">            <span class="bu">print</span>(<span class="st">"</span><span class="sc">%s</span><span class="st"> Image present!"</span> <span class="op">%</span> name)</span>
 <span id="cb1-149">        <span class="cf">else</span>:</span>
 <span id="cb1-150">            segs1 <span class="op">=</span> gettingFacets1(place)</span>
 <span id="cb1-151">            segs2 <span class="op">=</span> gettingFacets2(place)</span>
 <span id="cb1-152">            <span class="cf">if</span> (<span class="bu">len</span>(segs1) <span class="op">==</span> <span class="dv">0</span>):</span>
-<span id="cb1-153">                <span class="bu">print</span>(<span class="st">&quot;Problem in the available file </span><span class="sc">%s</span><span class="st">&quot;</span> <span class="op">%</span> place)</span>
+<span id="cb1-153">                <span class="bu">print</span>(<span class="st">"Problem in the available file </span><span class="sc">%s</span><span class="st">"</span> <span class="op">%</span> place)</span>
 <span id="cb1-154">            <span class="cf">else</span>:</span>
 <span id="cb1-155"></span>
 <span id="cb1-156">                <span class="co"># R, Z, taus, vel, U, V, taup, nz = gettingfield(place, zmin, zmax, rmax, nr, Ohs, Ohp, Oha)</span></span>
@@ -589,34 +589,35 @@
 <span id="cb1-164">                fig, ax <span class="op">=</span> plt.subplots()</span>
 <span id="cb1-165">                fig.set_size_inches(<span class="fl">19.20</span>, <span class="fl">10.80</span>)</span>
 <span id="cb1-166"></span>
-<span id="cb1-167">                ax.plot([<span class="dv">0</span>, <span class="dv">0</span>], [zmin, zmax],<span class="st">&#39;-.&#39;</span>,color<span class="op">=</span><span class="st">&#39;grey&#39;</span>,linewidth<span class="op">=</span>lw)</span>
+<span id="cb1-167">                ax.plot([<span class="dv">0</span>, <span class="dv">0</span>], [zmin, zmax],<span class="st">'-.'</span>,color<span class="op">=</span><span class="st">'grey'</span>,linewidth<span class="op">=</span>lw)</span>
 <span id="cb1-168"></span>
-<span id="cb1-169">                ax.plot([rmin, rmin], [zmin, zmax],<span class="st">&#39;-&#39;</span>,color<span class="op">=</span><span class="st">&#39;black&#39;</span>,linewidth<span class="op">=</span>lw)</span>
-<span id="cb1-170">                ax.plot([rmin, rmax], [zmin, zmin],<span class="st">&#39;-&#39;</span>,color<span class="op">=</span><span class="st">&#39;black&#39;</span>,linewidth<span class="op">=</span>lw)</span>
-<span id="cb1-171">                ax.plot([rmin, rmax], [zmax, zmax],<span class="st">&#39;-&#39;</span>,color<span class="op">=</span><span class="st">&#39;black&#39;</span>,linewidth<span class="op">=</span>lw)</span>
-<span id="cb1-172">                ax.plot([rmax, rmax], [zmin, zmax],<span class="st">&#39;-&#39;</span>,color<span class="op">=</span><span class="st">&#39;black&#39;</span>,linewidth<span class="op">=</span>lw)</span>
+<span id="cb1-169">                ax.plot([rmin, rmin], [zmin, zmax],<span class="st">'-'</span>,color<span class="op">=</span><span class="st">'black'</span>,linewidth<span class="op">=</span>lw)</span>
+<span id="cb1-170">                ax.plot([rmin, rmax], [zmin, zmin],<span class="st">'-'</span>,color<span class="op">=</span><span class="st">'black'</span>,linewidth<span class="op">=</span>lw)</span>
+<span id="cb1-171">                ax.plot([rmin, rmax], [zmax, zmax],<span class="st">'-'</span>,color<span class="op">=</span><span class="st">'black'</span>,linewidth<span class="op">=</span>lw)</span>
+<span id="cb1-172">                ax.plot([rmax, rmax], [zmin, zmax],<span class="st">'-'</span>,color<span class="op">=</span><span class="st">'black'</span>,linewidth<span class="op">=</span>lw)</span>
 <span id="cb1-173"></span>
 <span id="cb1-174">                <span class="co">## Drawing Facets</span></span>
-<span id="cb1-175">                line_segments1 <span class="op">=</span> LineCollection(segs1, linewidths<span class="op">=</span><span class="fl">3.25</span>, colors<span class="op">=</span><span class="st">&#39;green&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;solid&#39;</span>)</span>
-<span id="cb1-176">                line_segments2 <span class="op">=</span> LineCollection(segs2, linewidths<span class="op">=</span><span class="fl">3.25</span>, colors<span class="op">=</span><span class="st">&#39;purple&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;solid&#39;</span>)</span>
+<span id="cb1-175">                line_segments1 <span class="op">=</span> LineCollection(segs1, linewidths<span class="op">=</span><span class="fl">3.25</span>, colors<span class="op">=</span><span class="st">'green'</span>, linestyle<span class="op">=</span><span class="st">'solid'</span>)</span>
+<span id="cb1-176">                line_segments2 <span class="op">=</span> LineCollection(segs2, linewidths<span class="op">=</span><span class="fl">3.25</span>, colors<span class="op">=</span><span class="st">'purple'</span>, linestyle<span class="op">=</span><span class="st">'solid'</span>)</span>
 <span id="cb1-177">                ax.add_collection(line_segments1)</span>
 <span id="cb1-178">                ax.add_collection(line_segments2)</span>
-<span id="cb1-179">                ax.set_title(<span class="st">&#39;$t/</span><span class="ch">\\</span><span class="st">tau_</span><span class="er">\</span><span class="st">gamma$ = </span><span class="sc">%4.3f</span><span class="st">&#39;</span> <span class="op">%</span> t, fontsize<span class="op">=</span>TickLabel)</span>
+<span id="cb1-179">                ax.set_title(<span class="st">'$t/</span><span class="ch">\\</span><span class="st">tau_</span><span class="er">\</span><span class="st">gamma$ = </span><span class="sc">%4.3f</span><span class="st">'</span> <span class="op">%</span> t, fontsize<span class="op">=</span>TickLabel)</span>
 <span id="cb1-180">                <span class="co">#plt.scatter(segs[0], segs[1])</span></span>
-<span id="cb1-181">                <span class="co">#print(&quot;The line collection array: &quot;,segs)</span></span>
+<span id="cb1-181">                <span class="co">#print("The line collection array: ",segs)</span></span>
 <span id="cb1-182"></span>
 <span id="cb1-183">                <span class="co"># Plotting the points</span></span>
-<span id="cb1-184">                ax.plot(xmax, y_xmax, <span class="st">&#39;ro&#39;</span>, markersize<span class="op">=</span><span class="dv">10</span>)</span>
-<span id="cb1-185">                ax.plot(x_ymax, ymax, <span class="st">&#39;bo&#39;</span>, markersize<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb1-184">                ax.plot(xmax, y_xmax, <span class="st">'ro'</span>, markersize<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb1-185">                ax.plot(x_ymax, ymax, <span class="st">'bo'</span>, markersize<span class="op">=</span><span class="dv">10</span>)</span>
 <span id="cb1-186">                <span class="co">## Copied Lines</span></span>
-<span id="cb1-187">                ax.set_aspect(<span class="st">&#39;equal&#39;</span>)</span>
+<span id="cb1-187">                ax.set_aspect(<span class="st">'equal'</span>)</span>
 <span id="cb1-188">                ax.set_xlim(rmin, rmax)</span>
 <span id="cb1-189">                ax.set_ylim(zmin, zmax)</span>
 <span id="cb1-190"></span>
-<span id="cb1-191">                ax.axis(<span class="st">&#39;off&#39;</span>)</span>
+<span id="cb1-191">                ax.axis(<span class="st">'off'</span>)</span>
 <span id="cb1-192">                <span class="co"># plt.show()</span></span>
-<span id="cb1-193">                plt.savefig(name, bbox_inches<span class="op">=</span><span class="st">&quot;tight&quot;</span>, dpi<span class="op">=</span><span class="dv">250</span>)</span>
+<span id="cb1-193">                plt.savefig(name, bbox_inches<span class="op">=</span><span class="st">"tight"</span>, dpi<span class="op">=</span><span class="dv">250</span>)</span>
 <span id="cb1-194">                plt.close()</span></code></pre></div></div>
+
             </div>
         </main>
 

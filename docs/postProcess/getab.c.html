@@ -13,7 +13,7 @@
       // Handle localStorage access errors (private browsing, cookies disabled)
       console.warn('Unable to access localStorage:', storageError);
     }
-
+    
     let prefersDark = false;
     try {
       prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -21,7 +21,7 @@
       // Handle matchMedia access errors (unsupported browsers)
       console.warn('Unable to check media query:', mediaError);
     }
-
+    
     const theme = saved ? saved : (prefersDark ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', theme);
     // Add theme class for CSS targeting
@@ -55,20 +55,20 @@
       --color-primary: #0066cc;
       --color-secondary: #036;
       --color-accent: #0099ff;
-
+      
       /* UI elements */
       --color-header-bg: #f5f5f5;
       --color-footer-bg: #2d2e33;
       --color-border: #e0e0e0;
       --color-input-bg: #f9f9f9;
-
+      
       /* Component colors */
       --color-preloader-bg: #ffffff;
       --color-loader: #0066cc;
       --color-card-bg: #ffffff;
       --color-code-bg: #f5f5f5;
     }
-
+    
     /* Dark theme variables applied via media query when JS is disabled */
     @media (prefers-color-scheme: dark) {
       :root:not(.theme-set) {
@@ -78,13 +78,13 @@
         --color-primary: #4d9fff;
         --color-secondary: #88ccff;
         --color-accent: #00bfff;
-
+        
         /* UI elements - dark mode */
         --color-header-bg: #121212;
         --color-footer-bg: #121212;
         --color-border: #333;
         --color-input-bg: #2d2d2d;
-
+        
         /* Component colors - dark mode */
         --color-preloader-bg: #1a1a1a;
         --color-loader: #4d9fff;
@@ -92,7 +92,7 @@
         --color-code-bg: #2d2d2d;
       }
     }
-
+    
     /* When JS sets the theme explicitly via data attribute */
     [data-theme="dark"] {
       /* Base colors - dark mode */
@@ -101,36 +101,36 @@
       --color-primary: #4d9fff;
       --color-secondary: #88ccff;
       --color-accent: #00bfff;
-
+      
       /* UI elements - dark mode */
       --color-header-bg: #121212;
       --color-footer-bg: #121212;
       --color-border: #333;
       --color-input-bg: #2d2d2d;
-
+      
       /* Component colors - dark mode */
       --color-preloader-bg: #1a1a1a;
       --color-loader: #4d9fff;
       --color-card-bg: #222;
       --color-code-bg: #2d2d2d;
     }
-
+    
     /* Prevent transition flashes during initial load */
     html:not(.transitions-enabled) * {
       transition: none !important;
     }
-
+    
     /* Apply theme to preloader and early elements */
     #preloader {
       background-color: var(--color-preloader-bg);
       color: var(--color-text);
     }
-
+    
     #loader {
       border-color: var(--color-loader);
       border-top-color: transparent;
     }
-
+    
     /* Noscript warning */
     .noscript-warning {
       background-color: var(--color-primary);
@@ -143,7 +143,7 @@
       right: 0;
       z-index: 1000;
     }
-
+    
     /* Theme indicator for no-JS */
     .theme-indicator {
       padding: 5px 10px;
@@ -152,12 +152,12 @@
       color: var(--color-text);
       text-align: center;
     }
-
+    
     /* Hide JS-only elements when no JS */
     .no-js .js-only {
       display: none !important;
     }
-
+    
     /* Show no-JS alternatives */
     .js .no-js-only {
       display: none !important;
@@ -168,7 +168,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
   <title>postProcess/getab.c | Documentation</title>
-
+  
   <!-- Critical CSS for fastest paint -->
   <style>
       .s-intro__title {
@@ -178,19 +178,19 @@
       .s-header {
           visibility: visible;
       }
-
+      
       /* Ensure theme toggle properly styled immediately */
       .theme-toggle {
           background-color: var(--color-background);
           color: var(--color-text);
       }
-
+      
       /* Control SVG visibility based on theme */
       [data-theme="dark"] .theme-toggle-icon.sun,
       :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
           display: block;
       }
-
+      
       [data-theme="dark"] .theme-toggle-icon.moon,
       :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
           display: none;
@@ -198,7 +198,7 @@
   </style>
 
   <!-- Critical Meta Tags -->
-  <meta name="description" content="char filename[80], nameTrack[80]; scalar list = NULL; scalar f2[]; int main(int a, char const arguments[]) { sprintf (filename, '%s', arguments[1]); restore ...">
+  <meta name="description" content="char filename[80], nameTrack[80]; scalar list = NULL; scalar f2[]; int main(int a, char const arguments[]) { sprintf (filename, &#x27;%s&#x27;, arguments[1]); restore ...">
   <meta name="author" content="CoMPhy Lab">
   <meta name="robots" content="index, follow">
   <meta name="keywords" content="axi.h, fractions.h, getab, navier-stokes/centered.h">
@@ -250,7 +250,7 @@
   <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
   <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
-
+  
   <!-- Optimize page load performance -->
   <script>
     // Preconnect to critical domains
@@ -258,21 +258,21 @@
       'https://cdnjs.cloudflare.com',
       'https://cdn.jsdelivr.net'
     ];
-
+    
     preconnectDomains.forEach(domain => {
       const link = document.createElement('link');
       link.rel = 'preconnect';
       link.href = domain;
       link.crossOrigin = 'anonymous';
       document.head.appendChild(link);
-
+      
       // Also add DNS prefetch as fallback
       const dnsLink = document.createElement('link');
       dnsLink.rel = 'dns-prefetch';
       dnsLink.href = domain;
       document.head.appendChild(dnsLink);
     });
-
+    
     // Detect when document is fully loaded to remove preloader
     window.addEventListener('load', function() {
       const preloader = document.getElementById('preloader');
@@ -299,11 +299,11 @@
         document.head.appendChild(link);
         return link;
       }
-
+      
       // Check if we're on localhost
       if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
         // Use hardcoded version numbers for reliable loading
-
+        
         // Load Font Awesome using multiple CDNs to maximize reliability for local development
         loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
         // Backup CDN if the first one fails
@@ -324,7 +324,7 @@
       // Mark page as JS-enabled and manage transitions
       document.documentElement.classList.remove('no-js');
       document.documentElement.classList.add('js');
-
+      
       // Allow CSS transitions after initial load to prevent transition flashes
       window.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
@@ -332,6 +332,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>window.repoName = "HoleySheet";</script>
@@ -410,37 +411,59 @@
 
         <!-- Main content -->
         <main class="content">
-
+            
             <div class="page-content">
-
+                
                                 <h1 class="page-title">postProcess/getab.c</h1>
-
-
+                
+                                
                                 <div class="raw-file-button-container">
                     <a href="https://github.com/comphy-lab/HoleySheet/raw/main/postProcess/getab.c" class="raw-file-button" target="_blank">
                         <i class="fa-brands fa-github"></i> See raw file
                     </a>
                 </div>
+                
+                <h1 id="getab.c">getab.c</h1>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><span class="co">// get major axis a, and minor axis b of the bubble</span></span>
+<span id="cb1-2"></span>
+<span id="cb1-3"><span class="pp">#include </span><a href="http://basilisk.fr/src/axi.h" title="Link to Basilisk source for axi.h" rel="noopener noreferrer"><span class="im">"axi.h"</span></a></span>
+<span id="cb1-4"><span class="pp">#include </span><a href="http://basilisk.fr/src/navier-stokes/centered.h" title="Link to Basilisk source for navier-stokes/centered.h" rel="noopener noreferrer"><span class="im">"navier-stokes/centered.h"</span></a></span>
+<span id="cb1-5"><span class="pp">#include </span><a href="http://basilisk.fr/src/fractions.h" title="Link to Basilisk source for fractions.h" rel="noopener noreferrer"><span class="im">"fractions.h"</span></a></span>
+<span id="cb1-6"></span>
+<span id="cb1-7"><span class="dt">char</span> filename<span class="op">[</span><span class="dv">80</span><span class="op">],</span> nameTrack<span class="op">[</span><span class="dv">80</span><span class="op">];</span></span>
+<span id="cb1-8">scalar <span class="op">*</span> list <span class="op">=</span> NULL<span class="op">;</span></span>
+<span id="cb1-9">scalar f2<span class="op">[];</span></span>
+<span id="cb1-10"></span>
+<span id="cb1-11"><span class="dt">int</span> main<span class="op">(</span><span class="dt">int</span> a<span class="op">,</span> <span class="dt">char</span> <span class="dt">const</span> <span class="op">*</span>arguments<span class="op">[])</span></span>
+<span id="cb1-12"><span class="op">{</span></span>
+<span id="cb1-13">  sprintf <span class="op">(</span>filename<span class="op">,</span> <span class="st">"</span><span class="sc">%s</span><span class="st">"</span><span class="op">,</span> arguments<span class="op">[</span><span class="dv">1</span><span class="op">]);</span></span>
+<span id="cb1-14"></span>
+<span id="cb1-15">  restore <span class="op">(</span>file <span class="op">=</span> filename<span class="op">);</span></span>
+<span id="cb1-16">  boundary<span class="op">((</span>scalar <span class="op">*){</span>f2<span class="op">,</span> u<span class="op">.</span>x<span class="op">,</span> u<span class="op">.</span>y<span class="op">});</span></span>
+<span id="cb1-17"></span>
+<span id="cb1-18">  <span class="dt">double</span> xmax <span class="op">=</span> <span class="op">-</span>HUGE<span class="op">;</span></span>
+<span id="cb1-19">  <span class="dt">double</span> ymax <span class="op">=</span> <span class="op">-</span>HUGE<span class="op">;</span></span>
+<span id="cb1-20">  <span class="dt">double</span> x_ymax <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> y_xmax <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-21">  </span>
+<span id="cb1-22">  foreach<span class="op">(){</span></span>
+<span id="cb1-23">    <span class="cf">if</span> <span class="op">(</span>x <span class="op">&gt;</span> xmax <span class="op">&amp;&amp;</span> f2<span class="op">[]</span> <span class="op">&gt;</span> <span class="dv">1</span><span class="op">-</span><span class="fl">1e-3</span><span class="op">)</span></span>
+<span id="cb1-24">      <span class="op">{</span></span>
+<span id="cb1-25">        xmax <span class="op">=</span> x<span class="op">;</span></span>
+<span id="cb1-26">        y_xmax <span class="op">=</span> y<span class="op">;</span></span>
+<span id="cb1-27">      <span class="op">}</span></span>
+<span id="cb1-28">    <span class="cf">if</span> <span class="op">(</span>y <span class="op">&gt;</span> ymax <span class="op">&amp;&amp;</span> f2<span class="op">[]</span> <span class="op">&gt;</span> <span class="dv">1</span><span class="op">-</span><span class="fl">1e-3</span><span class="op">)</span></span>
+<span id="cb1-29">      <span class="op">{</span></span>
+<span id="cb1-30">        ymax <span class="op">=</span> y<span class="op">;</span></span>
+<span id="cb1-31">        x_ymax <span class="op">=</span> x<span class="op">;</span></span>
+<span id="cb1-32">      <span class="op">}</span></span>
+<span id="cb1-33">  <span class="op">}</span></span>
+<span id="cb1-34"></span>
+<span id="cb1-35">  <span class="dt">FILE</span> <span class="op">*</span> fp <span class="op">=</span> ferr<span class="op">;</span></span>
+<span id="cb1-36">  fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"</span><span class="sc">%f</span><span class="st"> </span><span class="sc">%7.6e</span><span class="st"> </span><span class="sc">%7.6e</span><span class="st"> </span><span class="sc">%7.6e</span><span class="st"> </span><span class="sc">%7.6e\n</span><span class="st">"</span><span class="op">,</span> t<span class="op">,</span>  xmax<span class="op">,</span> y_xmax<span class="op">,</span> x_ymax<span class="op">,</span> ymax<span class="op">);</span></span>
+<span id="cb1-37">  fflush <span class="op">(</span>fp<span class="op">);</span></span>
+<span id="cb1-38">  fclose <span class="op">(</span>fp<span class="op">);</span></span>
+<span id="cb1-39"><span class="op">}</span></span></code></pre></div></div>
 
-                <p>// get major axis a, and minor axis b of the
-                bubble</p>
-                <p>#include “axi.h” #include “navier-stokes/centered.h”
-                #include “fractions.h”</p>
-                <p>char filename[80], nameTrack[80]; scalar * list =
-                NULL; scalar f2[];</p>
-                <p>int main(int a, char const *arguments[]) { sprintf
-                (filename, “%s”, arguments[1]);</p>
-                <p>restore (file = filename); boundary((scalar *){f2,
-                u.x, u.y});</p>
-                <p>double xmax = -HUGE; double ymax = -HUGE; double
-                x_ymax = 0, y_xmax = 0;</p>
-                <p>foreach(){ if (x &gt; xmax &amp;&amp; f2[] &gt;
-                1-1e-3) { xmax = x; y_xmax = y; } if (y &gt; ymax
-                &amp;&amp; f2[] &gt; 1-1e-3) { ymax = y; x_ymax = x; }
-                }</p>
-                <p>FILE * fp = ferr; fprintf(ferr, “%f %7.6e %7.6e %7.6e
-                %7.6e”, t, xmax, y_xmax, x_ymax, ymax); fflush (fp);
-                fclose (fp); }</p>
             </div>
         </main>
 

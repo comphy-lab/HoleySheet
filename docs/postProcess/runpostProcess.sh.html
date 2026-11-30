@@ -198,7 +198,7 @@
   </style>
 
   <!-- Critical Meta Tags -->
-  <meta name="description" content="source ~/.bashshell Oh=('1.00E-03' '3.00E-03' '6.00E-03' '1.00E-02' '3.00E-02' '6.00E-02' '1.00E-01') startdata=1010 start=1015 end=1016 for (( i=start; i<=e...">
+  <meta name="description" content="source ~/.bashshell Oh=(&#x27;1.00E-03&#x27; &#x27;3.00E-03&#x27; &#x27;6.00E-03&#x27; &#x27;1.00E-02&#x27; &#x27;3.00E-02&#x27; &#x27;6.00E-02&#x27; &#x27;1.00E-01&#x27;) startdata=1010 start=1015 end=1016 for (( i=start; i&lt;=e...">
   <meta name="author" content="CoMPhy Lab">
   <meta name="robots" content="index, follow">
   <meta name="keywords" content="runpostprocess">
@@ -332,6 +332,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>window.repoName = "HoleySheet";</script>
@@ -423,8 +424,7 @@
                 </div>
                 
                 <h1 id="runpostprocess.sh">runpostProcess.sh</h1>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><span class="co">#!/bin/bash</span></span>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><span class="co">#!/bin/bash</span></span>
 <span id="cb1-2"></span>
 <span id="cb1-3"><span class="co">#SBATCH -N 1</span></span>
 <span id="cb1-4"><span class="co">#SBATCH --partition=genoa</span></span>
@@ -435,7 +435,7 @@
 <span id="cb1-9"></span>
 <span id="cb1-10"><span class="bu">source</span> ~/.bash_shell</span>
 <span id="cb1-11"></span>
-<span id="cb1-12"><span class="va">Oh</span><span class="op">=</span><span class="va">(</span><span class="st">&quot;1.00E-03&quot;</span> <span class="st">&quot;3.00E-03&quot;</span> <span class="st">&quot;6.00E-03&quot;</span> <span class="st">&quot;1.00E-02&quot;</span> <span class="st">&quot;3.00E-02&quot;</span> <span class="st">&quot;6.00E-02&quot;</span> <span class="st">&quot;1.00E-01&quot;</span><span class="va">)</span></span>
+<span id="cb1-12"><span class="va">Oh</span><span class="op">=</span><span class="va">(</span><span class="st">"1.00E-03"</span> <span class="st">"3.00E-03"</span> <span class="st">"6.00E-03"</span> <span class="st">"1.00E-02"</span> <span class="st">"3.00E-02"</span> <span class="st">"6.00E-02"</span> <span class="st">"1.00E-01"</span><span class="va">)</span></span>
 <span id="cb1-13"></span>
 <span id="cb1-14"><span class="va">start_data</span><span class="op">=</span>1010</span>
 <span id="cb1-15"><span class="va">start</span><span class="op">=</span>1015</span>
@@ -444,7 +444,7 @@
 <span id="cb1-18"><span class="cf">for</span> <span class="kw">((</span> <span class="va">i</span><span class="op">=</span><span class="va">start</span><span class="kw">;</span> <span class="va">i</span><span class="op">&lt;=</span><span class="va">end</span><span class="kw">;</span> <span class="va">i</span><span class="op">++</span> <span class="kw">));</span> <span class="cf">do</span></span>
 <span id="cb1-19">    <span class="va">dir</span><span class="op">=</span><span class="dt">\$</span>i</span>
 <span id="cb1-20">    <span class="va">index</span><span class="op">=</span><span class="dt">\$</span><span class="kw">((</span><span class="va">i</span> <span class="op">-</span> <span class="va">start_data</span><span class="kw">))</span>  </span>
-<span id="cb1-21">    <span class="bu">cd</span> <span class="dt">\$</span>dir <span class="kw">||</span> <span class="kw">{</span> <span class="bu">echo</span> <span class="st">&quot;Failed to change directory to </span><span class="dt">\$</span><span class="st">dir&quot;</span><span class="kw">;</span> <span class="bu">exit</span> 1<span class="kw">;</span> <span class="kw">}</span></span>
+<span id="cb1-21">    <span class="bu">cd</span> <span class="dt">\$</span>dir <span class="kw">||</span> <span class="kw">{</span> <span class="bu">echo</span> <span class="st">"Failed to change directory to </span><span class="dt">\$</span><span class="st">dir"</span><span class="kw">;</span> <span class="bu">exit</span> 1<span class="kw">;</span> <span class="kw">}</span></span>
 <span id="cb1-22">    </span>
 <span id="cb1-23">    <span class="ex">python3</span> VideoBubbleinSheet.py <span class="at">--Oh</span> <span class="dt">\$</span>{Oh<span class="pp">[</span><span class="ss">index</span><span class="pp">]</span>} <span class="kw">&amp;</span></span>
 <span id="cb1-24">    </span>
@@ -455,7 +455,7 @@
 <span id="cb1-29"></span>
 <span id="cb1-30"><span class="cf">for</span> <span class="kw">((</span> <span class="va">i</span><span class="op">=</span><span class="va">start</span><span class="kw">;</span> <span class="va">i</span><span class="op">&lt;=</span><span class="va">end</span><span class="kw">;</span> <span class="va">i</span><span class="op">++</span> <span class="kw">));</span> <span class="cf">do</span></span>
 <span id="cb1-31">    <span class="va">dir</span><span class="op">=</span><span class="dt">\$</span>i/Video</span>
-<span id="cb1-32">    <span class="bu">cd</span> <span class="dt">\$</span>dir <span class="kw">||</span> <span class="kw">{</span> <span class="bu">echo</span> <span class="st">&quot;Failed to change directory to </span><span class="dt">\$</span><span class="st">dir&quot;</span><span class="kw">;</span> <span class="bu">exit</span> 1<span class="kw">;</span> <span class="kw">}</span></span>
+<span id="cb1-32">    <span class="bu">cd</span> <span class="dt">\$</span>dir <span class="kw">||</span> <span class="kw">{</span> <span class="bu">echo</span> <span class="st">"Failed to change directory to </span><span class="dt">\$</span><span class="st">dir"</span><span class="kw">;</span> <span class="bu">exit</span> 1<span class="kw">;</span> <span class="kw">}</span></span>
 <span id="cb1-33">    </span>
 <span id="cb1-34">    <span class="fu">rm</span> <span class="at">-f</span> <span class="pp">*</span>.mp4</span>
 <span id="cb1-35">    <span class="ex">mkvids</span> <span class="dt">\$</span>i.mp4 <span class="kw">&amp;</span></span>
@@ -464,6 +464,7 @@
 <span id="cb1-38"><span class="cf">done</span></span>
 <span id="cb1-39"></span>
 <span id="cb1-40"><span class="bu">wait</span></span></code></pre></div></div>
+
             </div>
         </main>
 

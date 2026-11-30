@@ -332,6 +332,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>window.repoName = "HoleySheet";</script>
@@ -422,8 +423,7 @@
                     </a>
                 </div>
                 
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><span class="co"># To get facets for bubbles in sheets</span></span>
+                <div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><span class="co"># To get facets for bubbles in sheets</span></span>
 <span id="cb1-2"></span>
 <span id="cb1-3"><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-4"><span class="im">import</span> os</span>
@@ -438,16 +438,16 @@
 <span id="cb1-13"><span class="im">from</span> matplotlib.ticker <span class="im">import</span> StrMethodFormatter</span>
 <span id="cb1-14"><span class="im">import</span> random</span>
 <span id="cb1-15"></span>
-<span id="cb1-16">matplotlib.rcParams[<span class="st">&#39;font.family&#39;</span>] <span class="op">=</span> <span class="st">&#39;serif&#39;</span></span>
-<span id="cb1-17">matplotlib.rcParams[<span class="st">&#39;text.usetex&#39;</span>] <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb1-18">matplotlib.rcParams[<span class="st">&#39;text.latex.preamble&#39;</span>] <span class="op">=</span> <span class="vs">r&#39;</span><span class="er">\</span><span class="vs">usepackage{amsmath}&#39;</span></span>
+<span id="cb1-16">matplotlib.rcParams[<span class="st">'font.family'</span>] <span class="op">=</span> <span class="st">'serif'</span></span>
+<span id="cb1-17">matplotlib.rcParams[<span class="st">'text.usetex'</span>] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb1-18">matplotlib.rcParams[<span class="st">'text.latex.preamble'</span>] <span class="op">=</span> <span class="vs">r'</span><span class="er">\</span><span class="vs">usepackage{amsmath}'</span></span>
 <span id="cb1-19"></span>
 <span id="cb1-20"><span class="kw">def</span> gettingFacets(filename, asy):</span>
-<span id="cb1-21">    exe <span class="op">=</span> [<span class="st">&quot;./getFacet&quot;</span>, filename]</span>
+<span id="cb1-21">    exe <span class="op">=</span> [<span class="st">"./getFacet"</span>, filename]</span>
 <span id="cb1-22">    p <span class="op">=</span> sp.Popen(exe, stdout<span class="op">=</span>sp.PIPE, stderr<span class="op">=</span>sp.PIPE)</span>
 <span id="cb1-23">    stdout, stderr <span class="op">=</span> p.communicate()</span>
-<span id="cb1-24">    stderr_output <span class="op">=</span> stderr.decode(<span class="st">&quot;utf-8&quot;</span>)</span>
-<span id="cb1-25">    points <span class="op">=</span> stderr_output.split(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1-24">    stderr_output <span class="op">=</span> stderr.decode(<span class="st">"utf-8"</span>)</span>
+<span id="cb1-25">    points <span class="op">=</span> stderr_output.split(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
 <span id="cb1-26">    segments <span class="op">=</span> []</span>
 <span id="cb1-27"></span>
 <span id="cb1-28">    <span class="cf">if</span> <span class="bu">len</span>(points) <span class="op">&gt;</span> <span class="dv">100</span>:</span>
@@ -475,15 +475,15 @@
 <span id="cb1-50">    <span class="cf">return</span> segments</span>
 <span id="cb1-51"></span>
 <span id="cb1-52"><span class="kw">def</span> gettingfield(filename, zmin, rmin, zmax, rmax, nr, Oh):</span>
-<span id="cb1-53">    exe <span class="op">=</span> [<span class="st">&quot;./getData&quot;</span>, filename, <span class="bu">str</span>(zmin), <span class="bu">str</span>(rmin), <span class="bu">str</span>(zmax), <span class="bu">str</span>(rmax), <span class="bu">str</span>(nr), <span class="bu">str</span>(Oh)]</span>
+<span id="cb1-53">    exe <span class="op">=</span> [<span class="st">"./getData"</span>, filename, <span class="bu">str</span>(zmin), <span class="bu">str</span>(rmin), <span class="bu">str</span>(zmax), <span class="bu">str</span>(rmax), <span class="bu">str</span>(nr), <span class="bu">str</span>(Oh)]</span>
 <span id="cb1-54">    p <span class="op">=</span> sp.Popen(exe, stdout<span class="op">=</span>sp.PIPE, stderr<span class="op">=</span>sp.PIPE)</span>
 <span id="cb1-55">    stdout, stderr <span class="op">=</span> p.communicate()</span>
-<span id="cb1-56">    lines <span class="op">=</span> stderr.decode(<span class="st">&quot;utf-8&quot;</span>).split(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1-56">    lines <span class="op">=</span> stderr.decode(<span class="st">"utf-8"</span>).split(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
 <span id="cb1-57">    Rtemp, Ztemp, D2temp, veltemp, Utemp, Vtemp <span class="op">=</span> [],[],[],[],[],[]</span>
 <span id="cb1-58"></span>
 <span id="cb1-59">    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(lines)):</span>
-<span id="cb1-60">        values <span class="op">=</span> lines[i].split(<span class="st">&quot; &quot;</span>)</span>
-<span id="cb1-61">        <span class="cf">if</span> values <span class="op">==</span> [<span class="st">&#39;&#39;</span>]:</span>
+<span id="cb1-60">        values <span class="op">=</span> lines[i].split(<span class="st">" "</span>)</span>
+<span id="cb1-61">        <span class="cf">if</span> values <span class="op">==</span> [<span class="st">''</span>]:</span>
 <span id="cb1-62">            <span class="cf">pass</span></span>
 <span id="cb1-63">        <span class="cf">else</span>:</span>
 <span id="cb1-64">            Ztemp.append(<span class="bu">float</span>(values[<span class="dv">0</span>]))</span>
@@ -502,7 +502,7 @@
 <span id="cb1-77">    nz <span class="op">=</span> <span class="bu">int</span>(<span class="bu">len</span>(Z)<span class="op">/</span>nr)</span>
 <span id="cb1-78"></span>
 <span id="cb1-79">    </span>
-<span id="cb1-80">    <span class="co"># print(f&quot;nz is {nz}&quot;)</span></span>
+<span id="cb1-80">    <span class="co"># print(f"nz is {nz}")</span></span>
 <span id="cb1-81"></span>
 <span id="cb1-82">    R.resize((nz, nr))</span>
 <span id="cb1-83">    Z.resize((nz, nr))</span>
@@ -515,22 +515,22 @@
 <span id="cb1-90"></span>
 <span id="cb1-91"></span>
 <span id="cb1-92"><span class="kw">def</span> process_timestep(ti, folder, rmin, rmax, zmin, zmax, lw, asy, Oh, nr, Ldomain):    </span></code></pre></div></div>
-                <div class="code-block-container"><pre><code>t = 0.01*ti
-snapshot_file = Path(f&quot;intermediate/snapshot-{t:.4f}&quot;)
-output_file = folder / f&quot;{int(t * 1000):08d}.png&quot;
+<div class="code-block-container"><pre><code>t = 0.01*ti
+snapshot_file = Path(f"intermediate/snapshot-{t:.4f}")
+output_file = folder / f"{int(t * 1000):08d}.png"
 
 if not snapshot_file.exists():
-    print(f&quot;{snapshot_file} not found!&quot;)
+    print(f"{snapshot_file} not found!")
     return
 
 if output_file.exists():
-    print(f&quot;{output_file} already present!&quot;)
+    print(f"{output_file} already present!")
     return
 
 segs = gettingFacets(snapshot_file, asy)
 
 if not segs:
-    print(f&quot;Problem in the available file {snapshot_file}&quot;)
+    print(f"Problem in the available file {snapshot_file}")
     return
 
 R, Z, D2, vel, U, V, nz = gettingfield(snapshot_file, zmin, rmin, zmax, rmax, nr, Oh)
@@ -542,67 +542,65 @@ fig.set_size_inches(19.20, 10.80)
 if not asy:
     rmin, rmax, zmin, zmax = 0, Ldomain, -Ldomain/2, Ldomain/2
     
-ax.plot([0, 0], [zmin, zmax],&#39;-.&#39;,color=&#39;grey&#39;,linewidth=lw)
+ax.plot([0, 0], [zmin, zmax],'-.',color='grey',linewidth=lw)
 
-ax.plot([-rmax, -rmax], [zmin, zmax],&#39;-&#39;,color=&#39;black&#39;,linewidth=lw)
-ax.plot([-rmax, rmax], [zmin, zmin],&#39;-&#39;,color=&#39;black&#39;,linewidth=lw)
-ax.plot([-rmax, rmax], [zmax, zmax],&#39;-&#39;,color=&#39;black&#39;,linewidth=lw)
-ax.plot([rmax, rmax], [zmin, zmax],&#39;-&#39;,color=&#39;black&#39;,linewidth=lw)
+ax.plot([-rmax, -rmax], [zmin, zmax],'-',color='black',linewidth=lw)
+ax.plot([-rmax, rmax], [zmin, zmin],'-',color='black',linewidth=lw)
+ax.plot([-rmax, rmax], [zmax, zmax],'-',color='black',linewidth=lw)
+ax.plot([rmax, rmax], [zmin, zmax],'-',color='black',linewidth=lw)
 
 ## Drawing Facets
-line_segments = LineCollection(segs, linewidths=3.25, colors=&#39;green&#39;, linestyle=&#39;solid&#39;)
+line_segments = LineCollection(segs, linewidths=3.25, colors='green', linestyle='solid')
 ax.add_collection(line_segments)
-ax.set_title(f&#39;$t/\\tau_\gamma$ = {t:.3f}&#39;, fontsize=TickLabel)
+ax.set_title(f'$t/\\tau_\gamma$ = {t:.3f}', fontsize=TickLabel)
 
 ## Copied Lines
-ax.set_aspect(&#39;equal&#39;)
+ax.set_aspect('equal')
 ax.set_xlim(-rmax, rmax)
 ax.set_ylim(zmin, zmax)
 
 # velmax, velmin = np.max(vel), np.min(vel) 
 # d2max, d2min = np.max(D2), np.min(D2) 
-# print(f&quot;max D2 is {d2max} and min D2 is {d2min}&quot;)
-# print(f&quot;max vel is {velmax} and min vel is {velmin}&quot;)
+# print(f"max D2 is {d2max} and min D2 is {d2min}")
+# print(f"max vel is {velmax} and min vel is {velmin}")
 
 
 # if asy:
-#     cntrl1 = ax.imshow(vel, cmap=&quot;Blues&quot;, interpolation=&#39;Bilinear&#39;, origin=&#39;lower&#39;, extent=[rmin, -rmax, zmin, zmax], vmax=velmax, vmin=velmin)
-#     cntrl2 = ax.imshow(D2, cmap=&quot;hot_r&quot;, interpolation=&#39;Bilinear&#39;, origin=&#39;lower&#39;, extent=[rmin, rmax, zmin, zmax], vmax=d2max, vmin=d2min)
+#     cntrl1 = ax.imshow(vel, cmap="Blues", interpolation='Bilinear', origin='lower', extent=[rmin, -rmax, zmin, zmax], vmax=velmax, vmin=velmin)
+#     cntrl2 = ax.imshow(D2, cmap="hot_r", interpolation='Bilinear', origin='lower', extent=[rmin, rmax, zmin, zmax], vmax=d2max, vmin=d2min)
 
 # else:   
 #     rmin, rmax, zmin, zmax = 0, Ldomain, 0, Ldomain/2
-    # cntrl1 = ax.imshow(vel, cmap=&quot;Blues&quot;, interpolation=&#39;Bilinear&#39;, origin=&#39;lower&#39;, extent=[rmin, -rmax, zmin, zmax], vmax=velmax, vmin=velmin)
-    # cntrl2 = ax.imshow(D2, cmap=&quot;hot_r&quot;, interpolation=&#39;Bilinear&#39;, origin=&#39;lower&#39;, extent=[rmin, rmax, zmin, zmax], vmax=d2max, vmin=d2min)
-    # cntrl1 = ax.imshow(vel, cmap=&quot;Blues&quot;, interpolation=&#39;Bilinear&#39;, origin=&#39;lower&#39;, extent=[rmin, -rmax, zmin, -zmax], vmax=velmax, vmin=velmin)
-    # cntrl2 = ax.imshow(D2, cmap=&quot;hot_r&quot;, interpolation=&#39;Bilinear&#39;, origin=&#39;lower&#39;, extent=[rmin, rmax, zmin, -zmax], vmax=d2max, vmin=d2min)
+    # cntrl1 = ax.imshow(vel, cmap="Blues", interpolation='Bilinear', origin='lower', extent=[rmin, -rmax, zmin, zmax], vmax=velmax, vmin=velmin)
+    # cntrl2 = ax.imshow(D2, cmap="hot_r", interpolation='Bilinear', origin='lower', extent=[rmin, rmax, zmin, zmax], vmax=d2max, vmin=d2min)
+    # cntrl1 = ax.imshow(vel, cmap="Blues", interpolation='Bilinear', origin='lower', extent=[rmin, -rmax, zmin, -zmax], vmax=velmax, vmin=velmin)
+    # cntrl2 = ax.imshow(D2, cmap="hot_r", interpolation='Bilinear', origin='lower', extent=[rmin, rmax, zmin, -zmax], vmax=d2max, vmin=d2min)
 
 # l, b, w, h = ax.get_position().bounds
 # cb1 = fig.add_axes([l+0.05*w, b-0.05, 0.40*w, 0.03])
-# c1 = plt.colorbar(cntrl1,cax=cb1,orientation=&#39;horizontal&#39;)
-# c1.set_label(r&#39;$\|\mathbf{v}\|/\sqrt{\gamma/\rho R_0}$&#39;,fontsize=TickLabel, labelpad=-25)
+# c1 = plt.colorbar(cntrl1,cax=cb1,orientation='horizontal')
+# c1.set_label(r'$\|\mathbf{v}\|/\sqrt{\gamma/\rho R_0}$',fontsize=TickLabel, labelpad=-25)
 # c1.ax.tick_params(labelsize=TickLabel)
-# c1.ax.xaxis.set_major_formatter(StrMethodFormatter(&#39;{x:,.3f}&#39;))
+# c1.ax.xaxis.set_major_formatter(StrMethodFormatter('{x:,.3f}'))
 # c1.set_ticks([velmax, velmin])
 # cb2 = fig.add_axes([l+0.55*w, b-0.05, 0.40*w, 0.03])
-# c2 = plt.colorbar(cntrl2,cax=cb2,orientation=&#39;horizontal&#39;)
+# c2 = plt.colorbar(cntrl2,cax=cb2,orientation='horizontal')
 # c2.ax.tick_params(labelsize=TickLabel)
-# c2.set_label(r&quot;$\log_{10}\left(2 Oh \left( \boldsymbol{\mathcal {D} : \mathcal {D}} \right) \right)$&quot;,fontsize=TickLabel, labelpad=-25)
-# c2.ax.xaxis.set_major_formatter(StrMethodFormatter(&#39;{x:,.1f}&#39;)) 
+# c2.set_label(r"$\log_{10}\left(2 Oh \left( \boldsymbol{\mathcal {D} : \mathcal {D}} \right) \right)$",fontsize=TickLabel, labelpad=-25)
+# c2.ax.xaxis.set_major_formatter(StrMethodFormatter('{x:,.1f}')) 
 # c2.set_ticks([d2max, d2min])
 
-ax.axis(&#39;off&#39;)
+ax.axis('off')
 # plt.show()
-plt.savefig(output_file, bbox_inches=&quot;tight&quot;, dpi=250)
+plt.savefig(output_file, bbox_inches="tight", dpi=250)
 plt.close()
-print(f&quot;{ti+1} is done&quot;)</code></pre></div>
-                <p>def main(): parser =
-                argparse.ArgumentParser(description=“Process facets for
-                bubbles in sheets.”) parser.add_argument(‘–asy’,
-                action=‘store_true’, help=“If set, use asymmetric
-                variants. Default is false.”) parser.add_argument(‘–Oh’,
-                type=float, default=0.01, help=“Oh value.”) args =
-                parser.parse_args()</p>
-                <div class="code-block-container"><pre><code>nGFS = 10000
+print(f"{ti+1} is done")</code></pre></div>
+<p>def main(): parser = argparse.ArgumentParser(description=“Process
+facets for bubbles in sheets.”) parser.add_argument(‘–asy’,
+action=‘store_true’, help=“If set, use asymmetric variants. Default is
+false.”) parser.add_argument(‘–Oh’, type=float, default=0.01, help=“Oh
+value.”) args = parser.parse_args()</p>
+<div class="code-block-container"><pre><code>nGFS = 10000
 Ldomain = 4
 GridsPerR = 64
 nr = int(GridsPerR*Ldomain)
@@ -613,7 +611,7 @@ else:
     rmin, rmax, zmin, zmax = 0, Ldomain, 0, Ldomain/2
 lw = 2
 
-folder = Path(&#39;Video&#39;)  # output folder
+folder = Path('Video')  # output folder
 
 if not folder.is_dir():
     os.makedirs(folder)
@@ -632,8 +630,8 @@ random.shuffle(nGFS_list)
 with mp.Pool(processes=num_processes) as pool:
     # Map the process_func to all timesteps
     pool.map(process_func, nGFS_list)</code></pre></div>
-                <p>if <strong>name</strong> == “<strong>main</strong>”:
-                main()</p>
+<p>if <strong>name</strong> == “<strong>main</strong>”: main()</p>
+
             </div>
         </main>
 
